@@ -5,6 +5,7 @@ import { Screen } from '../components/Screen';
 import { Icon } from '../components/Icon';
 import { AskBar } from '../components/AskButton';
 import { FriendsCard } from '../components/FriendsCard';
+import { ReviewCard } from '../components/ReviewCard';
 import { Empty, ErrorNotice, Loading } from '../components/States';
 import { getCategoryBreakdown, getDailyTotals, getHomePrefs, getKpis } from '../api';
 import { CategoryBudgets } from '../components/CategoryBudgets';
@@ -43,6 +44,8 @@ export function Home() {
     <Screen title="Home" sub={switcher}>
       <main className="page stack">
         <AskBar />
+        {/* Entries waiting for a category (Apple Pay taps, flagged rows). Hidden when there are none. */}
+        <ReviewCard />
         {error ? <ErrorNotice message={error} onRetry={() => { kpis.reload(); cats.reload(); days.reload(); }} /> : null}
         {!k && !error ? <Loading /> : null}
 

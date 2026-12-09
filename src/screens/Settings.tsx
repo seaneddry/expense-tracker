@@ -142,7 +142,7 @@ export function Settings() {
           </div>
         </div>
 
-        <p className="footnote">Expense Tracker v1.12.0</p>
+        <p className="footnote">Expense Tracker v1.13.0</p>
       </main>
     </Screen>
   );
