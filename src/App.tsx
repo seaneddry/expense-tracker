@@ -19,6 +19,7 @@ import { Friends } from './screens/Friends';
 import { FriendDetail } from './screens/FriendDetail';
 import { FriendForm } from './screens/FriendForm';
 import { LoanEntryForm } from './screens/LoanEntryForm';
+import { Review } from './screens/Review';
 
 function RequireAuth() {
   const { session, loading } = useAuth();
@@ -64,6 +65,8 @@ const router = createBrowserRouter(
             // Friends & IOUs: not a tab. Opened from Home, Settings or a split expense.
             { path: '/friends', element: <Friends /> },
             { path: '/friends/:id', element: <FriendDetail /> },
+            // Needs review: not a tab. Opened from the Home card or the "choose a category" notification.
+            { path: '/review', element: <Review /> },
           ],
         },
         { path: '/add', element: <TransactionForm /> },

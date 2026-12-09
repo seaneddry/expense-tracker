@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.13.0
+
+**Needs review, for Apple Pay.** Tap to pay and the purchase is saved straight away, even with the phone locked. Choose its category whenever you have a moment.
+
+- **Needs review card on Home**, under the Ask bar: "3 entries need review", with the newest one underneath. It only shows when something is waiting. Not a new tab
+- **Needs review screen** (`/review`): every entry still flagged, newest first. Tap one and a sheet opens with your categories. One tap saves the category, clears the flag and moves to the next entry. "Edit details" opens the full edit screen (rename a messy merchant, add a remark, split it); "Skip" leaves the entry for later
+- **Reminder notification:** if an Apple Pay entry still has no category about 2 minutes after the tap, you get "Mixue · RM3.00, tap to choose a category". Tapping it opens the Needs review screen with the sheet already open. Nothing is sent if you categorised it in time
+- **No hardcoded rules:** a merchant you have categorised before is categorised automatically next time, using your own history. Only new merchants need a tap
+- Shortcut: the automation logs the purchase first (`log-applepay`), then shows the category popup if the phone is unlocked and saves your choice (`categorize`). See `docs/APPLE_PAY.md`
+- Entries from the old Google Sheet that are flagged "To check" show up here too, so you can clear them in the same way
+- Migration `20261209000000_apple_pay_review_queue.sql`: new server-only table `review_queue` and a once-a-minute job that sends the reminders. Edge Functions `log-applepay`, `categorize` and `review-push` are new, and `log-expense` is now in the repo. Nothing existing changes shape
+
 ## 1.12.0
 
 - **Cleaner By category on Home:** shows how much of the budget is used, then only the categories that need a look (over budget, or 80% used or more) with "RM353 over" or "RM26 left". "Show all" opens a compact list of every category, most used first, one line each
